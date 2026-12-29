@@ -1,6 +1,6 @@
 """
 MAKE FULL VIDEO: joins all part files into one timeline that plays in the Layout view.
-1. Put this script in the same folder as the .blend part files.
+1. Keep this script in scripts/; it reads ../parts and writes ../full.
 2. In Blender: File > New > General (do not save), Scripting tab, open this script, press Alt+P.
 It creates 00_full_video.blend and does not change your part files.
 Run it again (in a new file) after you edit any part.
@@ -21,7 +21,8 @@ def folder():
         return os.path.dirname(os.path.abspath(__file__))
     raise RuntimeError("Open this script from disk with Text > Open, then run it")
 
-FOLDER = folder()
+PROJECT = os.path.dirname(folder())
+FOLDER = os.path.join(PROJECT, "parts")
 if bpy.data.filepath:
     raise RuntimeError("Use File > New > General first, so no saved work is touched")
 
@@ -166,7 +167,7 @@ if hasattr(r.image_settings, "media_type"):
     r.image_settings.media_type = 'VIDEO'
 r.image_settings.file_format = 'FFMPEG'
 r.ffmpeg.format, r.ffmpeg.codec, r.ffmpeg.audio_codec = 'MPEG4', 'H264', 'AAC'
-r.filepath = "//renders/full_video_"
+r.filepath = "//../renders/full_video_"
 
 window = bpy.context.window
 if window:
@@ -187,6 +188,7 @@ for scene in list(bpy.data.scenes):
         bpy.data.scenes.remove(scene)
 master.frame_set(1)
 
-output = os.path.join(FOLDER, "00_full_video.blend")
+output = os.path.join(PROJECT, "full", "00_full_video.blend")
+os.makedirs(os.path.dirname(output), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=output)
 print("Saved", output, "-", round((start - 1)/FPS), "seconds in total")

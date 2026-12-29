@@ -1,4 +1,20 @@
-# Car video base: one Blender file per part
+# Car video: one Blender file per part
+
+## Folders
+| Folder | What goes there |
+|---|---|
+| parts | One .blend per part. Make your changes here |
+| full | 00_full_video.blend, rebuilt from the parts |
+| scripts | Python scripts |
+| archive | Old copies, not used by the build |
+| renders | Your exported videos (not saved in Git) |
+
+## Rebuild the full video
+1. In Blender: **File > New > General**, and don't save.
+2. **Scripting** tab > **Text > Open** > `scripts/make_full_video.py`.
+3. Press **Alt+P**. It replaces `full/00_full_video.blend`, so keep lasting edits in `parts`.
+
+## Parts
 
 | File | Part | What is in it |
 |---|---|---|
@@ -12,7 +28,7 @@
 | 09_power_flow.blend | Summary | Power path lights up, car drives away |
 
 ## Open and play
-Unzip, double-click a file, then press Space over the 3D view. No script is needed to open or play it.
+Double-click a file, then press Space over the 3D view. No script is needed to open or play it.
 
 ## Change the explanation
 1. Open the **Scripting** tab. In the text list, choose **EXPLANATION**.
@@ -37,5 +53,5 @@ In file 01-02 the camera follows an object called **camera target**: move the ca
 Model them next to the existing part. Names and collections (03 Engine, 04 Clutch and so on) show where each one belongs.
 
 ## Not modelled yet
-Pistons, connecting rods, crankshaft, gears, synchronizer and differential gears. The narration mentions them,
+`03_engine_cutaway.blend` has pistons, connecting rods and a crankshaft. Gears, synchronizer and differential gears. The narration mentions them,
 so add these (or ask for them one part at a time) before publishing those parts.

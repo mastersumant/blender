@@ -1,0 +1,10 @@
+# Blender backup and autosave files
+*.blend[0-9]*
+
+# exported videos and images
+renders/
+
+__pycache__/
+*.zip
+.DS_Store
+Thumbs.db
